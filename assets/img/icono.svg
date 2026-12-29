@@ -1,0 +1,219 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#172542"/>
+      <stop offset="50%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1D1439"/>
+    </linearGradient>
+
+    <radialGradient id="glow-cyan" cx="76%" cy="22%" r="46%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.30"/>
+      <stop offset="55%" stop-color="#38BDF8" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#22D3EE" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="glow-violet" cx="78%" cy="78%" r="46%">
+      <stop offset="0%" stop-color="#A855F7" stop-opacity="0.32"/>
+      <stop offset="55%" stop-color="#818CF8" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#A855F7" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="glow-amber" cx="46%" cy="50%" r="32%">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.22"/>
+      <stop offset="60%" stop-color="#F59E0B" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="glass-border" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="45%" stop-color="#CBD5E1" stop-opacity="0.07"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.05"/>
+    </linearGradient>
+
+    <linearGradient id="pillar" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="58%" stop-color="#EDF2FA"/>
+      <stop offset="100%" stop-color="#CCD9EC"/>
+    </linearGradient>
+
+    <linearGradient id="pillar-shade" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.35"/>
+      <stop offset="60%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#64748B" stop-opacity="0.20"/>
+    </linearGradient>
+
+    <linearGradient id="wing-up-top" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#67E8F9"/>
+    </linearGradient>
+
+    <linearGradient id="wing-up-bot" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
+    </linearGradient>
+
+    <linearGradient id="wing-down-top" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#818CF8"/>
+      <stop offset="100%" stop-color="#C084FC"/>
+    </linearGradient>
+
+    <linearGradient id="wing-down-bot" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4F46E5"/>
+      <stop offset="100%" stop-color="#9333EA"/>
+    </linearGradient>
+
+    <linearGradient id="node-cyan" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#CFFAFE"/>
+      <stop offset="48%" stop-color="#22D3EE"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+
+    <linearGradient id="node-violet" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F3E8FF"/>
+      <stop offset="48%" stop-color="#A855F7"/>
+      <stop offset="100%" stop-color="#4F46E5"/>
+    </linearGradient>
+
+    <linearGradient id="diamond-tl" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FEF9C3"/>
+      <stop offset="100%" stop-color="#FCD34D"/>
+    </linearGradient>
+
+    <linearGradient id="diamond-tr" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDE68A"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+
+    <linearGradient id="diamond-bl" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+
+    <linearGradient id="diamond-br" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D97706"/>
+      <stop offset="100%" stop-color="#92400E"/>
+    </linearGradient>
+
+    <linearGradient id="sync-arc" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#22D3EE"/>
+      <stop offset="50%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#C084FC"/>
+    </linearGradient>
+
+    <radialGradient id="halo-cyan" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#22D3EE" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="halo-violet" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#A855F7" stop-opacity="0.36"/>
+      <stop offset="100%" stop-color="#A855F7" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="halo-emerald" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#34D399" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#34D399" stop-opacity="0"/>
+    </radialGradient>
+
+    <clipPath id="card-clip">
+      <rect x="16" y="16" width="480" height="480" rx="108"/>
+    </clipPath>
+
+    <pattern id="dot-grid" x="0" y="0" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="16" cy="16" r="1.5" fill="#E2E8F0"/>
+    </pattern>
+
+    <radialGradient id="grid-fade" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.095"/>
+      <stop offset="65%" stop-color="#FFFFFF" stop-opacity="0.045"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+
+    <mask id="grid-mask">
+      <rect x="16" y="16" width="480" height="480" fill="url(#grid-fade)"/>
+    </mask>
+  </defs>
+
+  <!-- Base squircle -->
+  <g clip-path="url(#card-clip)">
+    <rect x="16" y="16" width="480" height="480" fill="url(#bg)"/>
+    <rect x="16" y="16" width="480" height="480" fill="url(#glow-cyan)"/>
+    <rect x="16" y="16" width="480" height="480" fill="url(#glow-violet)"/>
+    <rect x="16" y="16" width="480" height="480" fill="url(#glow-amber)"/>
+    <!-- Faint architectural dot grid fading toward edges -->
+    <rect x="16" y="16" width="480" height="480" fill="url(#dot-grid)" mask="url(#grid-mask)"/>
+  </g>
+
+  <!-- Subtle glass border -->
+  <rect x="17" y="17" width="478" height="478" rx="107" fill="none" stroke="url(#glass-border)" stroke-width="2"/>
+
+  <!-- Soft ambient halos around right anchor nodes and sync spark -->
+  <circle cx="348" cy="142" r="56" fill="url(#halo-cyan)"/>
+  <circle cx="348" cy="370" r="56" fill="url(#halo-violet)"/>
+  <circle cx="400" cy="256" r="28" fill="url(#halo-emerald)"/>
+
+  <!-- Bidirectional sync arc connecting upper & lower anchor nodes -->
+  <path d="M 358 156 C 414 210, 414 302, 358 356" fill="none" stroke="url(#sync-arc)" stroke-width="17" stroke-linecap="round" stroke-opacity="0.16"/>
+  <path d="M 358 156 C 414 210, 414 302, 358 356" fill="none" stroke="url(#sync-arc)" stroke-width="7.5" stroke-linecap="round"/>
+
+  <!-- Emerald sync spark at midpoint of the arc -->
+  <circle cx="400" cy="256" r="11" fill="#0F172A" fill-opacity="0.55"/>
+  <circle cx="400" cy="256" r="9.5" fill="#34D399"/>
+  <circle cx="400" cy="256" r="4.2" fill="#ECFDF5"/>
+
+  <!-- Soft drop shadows shifted straight down for consistent lighting -->
+  <rect x="118" y="123" width="56" height="284" rx="20" fill="#050912" fill-opacity="0.46"/>
+  <polygon points="222.4,225.7 334.4,133.7 361.6,168.3 249.6,260.3" fill="#050912" fill-opacity="0.38"/>
+  <polygon points="249.6,271.7 361.6,363.7 334.4,398.3 222.4,306.3" fill="#050912" fill-opacity="0.38"/>
+
+  <!-- Upper faceted wing (Conceptual / UML -> Cyan-Blue) -->
+  <!-- Centerline: (236, 232) -> (348, 142), half-width ~22 -->
+  <polygon points="222.2,214.9 334.2,124.9 348,142 236,232" fill="url(#wing-up-top)"/>
+  <polygon points="236,232 348,142 361.8,159.1 249.8,249.1" fill="url(#wing-up-bot)"/>
+  <line x1="236" y1="232" x2="348" y2="142" stroke="#E0F2FE" stroke-opacity="0.26" stroke-width="1.5"/>
+
+  <!-- Lower faceted wing (Physical / Transformation -> Indigo-Violet) -->
+  <!-- Symmetric across y=256: (236, 280) -> (348, 370), half-width ~22 -->
+  <polygon points="249.8,262.9 361.8,352.9 348,370 236,280" fill="url(#wing-down-top)"/>
+  <polygon points="236,280 348,370 334.2,387.1 222.2,297.1" fill="url(#wing-down-bot)"/>
+  <line x1="236" y1="280" x2="348" y2="370" stroke="#F3E8FF" stroke-opacity="0.24" stroke-width="1.5"/>
+
+  <!-- Left backbone column (intact silhouette with subtle compartment grooves) -->
+  <rect x="118" y="114" width="56" height="284" rx="20" fill="url(#pillar)"/>
+  <rect x="118" y="114" width="56" height="284" rx="20" fill="url(#pillar-shade)"/>
+  <rect x="119" y="115" width="54" height="282" rx="19" fill="none" stroke="#FFFFFF" stroke-opacity="0.65" stroke-width="1.5"/>
+  <!-- Fine compartment dividers -->
+  <line x1="131" y1="194" x2="161" y2="194" stroke="#64748B" stroke-opacity="0.24" stroke-width="2" stroke-linecap="round"/>
+  <line x1="131" y1="196.2" x2="161" y2="196.2" stroke="#FFFFFF" stroke-opacity="0.72" stroke-width="1" stroke-linecap="round"/>
+  <line x1="131" y1="316" x2="161" y2="316" stroke="#64748B" stroke-opacity="0.24" stroke-width="2" stroke-linecap="round"/>
+  <line x1="131" y1="318.2" x2="161" y2="318.2" stroke="#FFFFFF" stroke-opacity="0.72" stroke-width="1" stroke-linecap="round"/>
+
+  <!-- Upper anchor node (sleek open blueprint ring terminal) -->
+  <circle cx="348" cy="142" r="28.5" fill="#0A1224" fill-opacity="0.58"/>
+  <circle cx="348" cy="142" r="25.5" fill="url(#node-cyan)"/>
+  <circle cx="348" cy="142" r="24.5" fill="none" stroke="#ECFEFF" stroke-opacity="0.5" stroke-width="1.5"/>
+  <circle cx="348" cy="142" r="11.5" fill="#0E2038"/>
+  <circle cx="348" cy="142" r="11.5" fill="none" stroke="#083344" stroke-opacity="0.65" stroke-width="1.5"/>
+
+  <!-- Lower anchor node (sleek open blueprint ring terminal) -->
+  <circle cx="348" cy="370" r="28.5" fill="#0A1224" fill-opacity="0.58"/>
+  <circle cx="348" cy="370" r="25.5" fill="url(#node-violet)"/>
+  <circle cx="348" cy="370" r="24.5" fill="none" stroke="#F5F3FF" stroke-opacity="0.45" stroke-width="1.5"/>
+  <circle cx="348" cy="370" r="11.5" fill="#1A1238"/>
+  <circle cx="348" cy="370" r="11.5" fill="none" stroke="#2E1065" stroke-opacity="0.65" stroke-width="1.5"/>
+
+  <!-- Central faceted amber diamond (Chen / UML / Primary Key), cleanly clear of the pillar -->
+  <!-- Subtle dark shadow collar -->
+  <polygon points="236,204 290,258 236,312 182,258" fill="#050912" fill-opacity="0.38"/>
+  <!-- Cutout collar separating diamond cleanly from the wings (stays right of x=174!) -->
+  <polygon points="236,200 292,256 236,312 180,256" fill="#0F172A" stroke="#0F172A" stroke-width="8" stroke-linejoin="round"/>
+  <!-- Four prismatic facets meeting top-left of center at (230, 249) -->
+  <polygon points="236,204 230,249 184,256" fill="url(#diamond-tl)"/>
+  <polygon points="236,204 288,256 230,249" fill="url(#diamond-tr)"/>
+  <polygon points="184,256 230,249 236,308" fill="url(#diamond-bl)"/>
+  <polygon points="230,249 288,256 236,308" fill="url(#diamond-br)"/>
+  <!-- Crisp specular ridge highlights -->
+  <line x1="236" y1="205" x2="230" y2="249" stroke="#FEFCE8" stroke-opacity="0.65" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="185" y1="256" x2="230" y2="249" stroke="#FEFCE8" stroke-opacity="0.50" stroke-width="1.4" stroke-linecap="round"/>
+  <polygon points="236,204 288,256 236,308 184,256" fill="none" stroke="#FEF3C7" stroke-opacity="0.45" stroke-width="1.8" stroke-linejoin="round"/>
+</svg>

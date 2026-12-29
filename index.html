@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Katy Designer: diseño de bases de datos y diagramas UML</title>
+  <meta name="description" content="Diseña bases de datos y diagramas UML en español. Del modelo conceptual a las tablas y el SQL para PostgreSQL, MySQL, MariaDB y SQLite.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Katy Designer">
+  <meta property="og:description" content="Diseña bases de datos y diagramas UML en español. Del modelo conceptual a las tablas y el SQL para PostgreSQL, MySQL, MariaDB y SQLite.">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="assets/img/icono.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/icono-180.png">
+  <link rel="preload" href="assets/fonts/Inter-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="dark.css" media="(prefers-color-scheme: dark)">
+  <script src="theme.js"></script>
+  <script src="tabs.js" type="module"></script>
+  <script src="downloads.js" type="module"></script>
+</head>
+<body>
+  <a class="skip" href="#contenido">Ir al contenido</a>
+  <header class="top wrap">
+    <a class="brand" href="#inicio"><img src="assets/img/icono.svg" width="32" height="32" alt="">Katy Designer</a>
+    <nav aria-label="Principal">
+      <a href="#recorrido">Modelos</a>
+      <a href="#uml">UML</a>
+      <a href="#base-de-datos">Conexión</a>
+      <a href="#descargar">Descargar</a>
+    </nav>
+    <button class="theme" id="theme" type="button" role="switch" aria-label="Tema oscuro" title="Cambiar entre tema claro y oscuro">
+      <span>
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <g class="sun"><circle cx="8" cy="8" r="2.5" fill="currentColor"/><path d="M8 1v1M8 14v1M1 8h1M14 8h1M3 3l.8.8M12.2 12.2l.8.8M13 3l-.8.8M3.8 12.2l-.8.8"/></g>
+          <path class="moon" d="M13.5 9.8A6 6 0 0 1 6.2 2.5a6 6 0 1 0 7.3 7.3Z" fill="currentColor" stroke-linejoin="round"/>
+        </svg>
+      </span>
+    </button>
+  </header>
+
+  <main id="contenido">
+    <section class="hero" id="inicio">
+      <div class="wrap">
+        <div class="hero-text">
+          <h1>Dibuja tu base de datos. Katy escribe el SQL.</h1>
+          <p class="lead">Una aplicación de escritorio en español para diseñar bases de datos y diagramas UML, en clase o en un proyecto real. Trabaja con PostgreSQL, MySQL, MariaDB y SQLite.</p>
+          <div class="actions" data-downloads>
+            <a class="button" data-download="windows" role="link" aria-disabled="true"><span>Descargar para Windows</span><small>Próximamente</small></a>
+            <a class="button" data-download="macos" role="link" aria-disabled="true"><span>Descargar para Mac</span><small>Próximamente</small></a>
+          </div>
+        </div>
+        <div class="window">
+          <picture>
+            <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/img/ventana-oscuro-movil.webp" width="1041" height="887">
+            <source media="(max-width: 640px)" srcset="assets/img/ventana-claro-movil.webp" width="1041" height="887">
+            <source media="(prefers-color-scheme: dark)" srcset="assets/img/ventana-oscuro-1440.webp 1440w, assets/img/ventana-oscuro.webp 2880w" sizes="(max-width: 84rem) 94vw, 77rem">
+            <img src="assets/img/ventana-claro.webp" srcset="assets/img/ventana-claro-1440.webp 1440w, assets/img/ventana-claro.webp 2880w" sizes="(max-width: 84rem) 94vw, 77rem" width="2880" height="1802" alt="Katy Designer con el modelo físico de una tienda, sus tablas relacionadas y el SQL para PostgreSQL" fetchpriority="high">
+          </picture>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="recorrido">
+      <div class="wrap">
+        <div class="head">
+          <h2>Del primer dibujo a las tablas</h2>
+          <p class="lead">El modelo conceptual y el físico viven en el mismo proyecto. Si cambias el primero, actualizas el segundo sin perder las posiciones ni lo que ajustaste a mano.</p>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Etapas del diseño">
+            <button role="tab" id="t-etapa-chen" aria-controls="p-etapa-chen" aria-selected="true">Entidad-relación</button>
+            <button role="tab" id="t-etapa-conceptual" aria-controls="p-etapa-conceptual" aria-selected="false" tabindex="-1">Modelo conceptual</button>
+            <button role="tab" id="t-etapa-fisico" aria-controls="p-etapa-fisico" aria-selected="false" tabindex="-1">Modelo físico</button>
+            <button role="tab" id="t-etapa-sql" aria-controls="p-etapa-sql" aria-selected="false" tabindex="-1">SQL</button>
+          </div>
+        <div class="panes">
+          <div class="pane" role="tabpanel" id="p-etapa-chen" aria-labelledby="t-etapa-chen">
+            <p>Notación de Chen: entidades, relaciones y atributos, también débiles, multivaluados y derivados. De este diagrama se crea el modelo conceptual.</p>
+<div class="canvas wide" tabindex="0" role="group" aria-label="Diagrama entidad-relación de una tienda en notación de Chen">
+              <picture style="display:contents">
+                <source media="(prefers-color-scheme: dark)" srcset="assets/diagramas/entidad-relacion-oscuro.svg">
+                <img src="assets/diagramas/entidad-relacion-claro.svg" width="2702" height="434" loading="lazy" alt="Diagrama entidad-relación de una tienda en notación de Chen">
+              </picture>
+            </div>
+          </div>
+<div class="pane" role="tabpanel" id="p-etapa-conceptual" aria-labelledby="t-etapa-conceptual" hidden>
+            <p>Entidades, relaciones y herencia, todavía sin elegir motor. <strong>Línea de pedido</strong> es una relación de muchos a muchos con sus propios atributos.</p>
+<div class="canvas pan" tabindex="0" role="group" aria-label="Modelo conceptual de una tienda: persona, cliente, empleado, pedido, producto, categoría y factura">
+              <picture style="display:contents">
+                <source media="(prefers-color-scheme: dark)" srcset="assets/diagramas/conceptual-oscuro.svg">
+                <img src="assets/diagramas/conceptual-claro.svg" width="1175" height="590" loading="lazy" alt="Modelo conceptual de una tienda: persona, cliente, empleado, pedido, producto, categoría y factura">
+              </picture>
+            </div>
+          </div>
+<div class="pane" role="tabpanel" id="p-etapa-fisico" aria-labelledby="t-etapa-fisico" hidden>
+            <p>Tablas, claves e índices para el motor que elijas. <strong>Línea de pedido</strong> ya es una tabla, con una clave foránea hacia cada lado.</p>
+<div class="canvas pan" tabindex="0" role="group" aria-label="Modelo físico de la tienda para PostgreSQL, con sus tablas y claves foráneas">
+              <picture style="display:contents">
+                <source media="(prefers-color-scheme: dark)" srcset="assets/diagramas/fisico-oscuro.svg">
+                <img src="assets/diagramas/fisico-claro.svg" width="1188" height="612" loading="lazy" alt="Modelo físico de la tienda para PostgreSQL, con sus tablas y claves foráneas">
+              </picture>
+            </div>
+          </div>
+<div class="pane" role="tabpanel" id="p-etapa-sql" aria-labelledby="t-etapa-sql" hidden>
+            <p>El script completo, en el orden en que se debe ejecutar. También funciona al revés: importa un archivo <strong>.sql</strong> y obtén el diagrama.</p>
+<div class="dialects" role="tablist" aria-label="Motor de base de datos">
+            <button role="tab" id="t-motor-pg" aria-controls="p-motor-pg" aria-selected="true">PostgreSQL</button>
+            <button role="tab" id="t-motor-my" aria-controls="p-motor-my" aria-selected="false" tabindex="-1">MySQL y MariaDB</button>
+            <button role="tab" id="t-motor-sl" aria-controls="p-motor-sl" aria-selected="false" tabindex="-1">SQLite</button>
+          </div>
+<div class="" role="tabpanel" id="p-motor-pg" aria-labelledby="t-motor-pg">
+            <pre class="code" tabindex="0" aria-label="PostgreSQL"><s>-- Tienda PostgreSQL: esquema para PostgreSQL</s>
+<s>-- Generado por Katy Designer</s>
+
+<b>CREATE</b> <b>TABLE</b> persona (
+  id <i>bigint</i> <b>GENERATED</b> <b>BY</b> <b>DEFAULT</b> <b>AS</b> <b>IDENTITY</b> <b>NOT</b> <b>NULL</b>,
+  nombre <i>varchar</i>(120) <b>NOT</b> <b>NULL</b>,
+  correo <i>varchar</i>(254) <b>NOT</b> <b>NULL</b>,
+  <b>CONSTRAINT</b> pk_persona <b>PRIMARY</b> <b>KEY</b> (id),
+  <b>CONSTRAINT</b> uq_persona_correo <b>UNIQUE</b> (correo),
+  <b>CONSTRAINT</b> ck_persona_correo <b>CHECK</b> ("correo" <b>LIKE</b> '%_@_%')
+);
+
+<b>CREATE</b> <b>TABLE</b> cliente (
+  id <i>bigint</i> <b>NOT</b> <b>NULL</b>,
+  fecha_alta <i>date</i> <b>NOT</b> <b>NULL</b>,
+  <b>CONSTRAINT</b> pk_cliente <b>PRIMARY</b> <b>KEY</b> (id),
+  <b>CONSTRAINT</b> fk_cliente_persona <b>FOREIGN</b> <b>KEY</b> (id) <b>REFERENCES</b> persona (id) <b>ON</b> <b>DELETE</b> <b>CASCADE</b>
+);
+
+<b>CREATE</b> <b>TABLE</b> empleado (
+  id <i>bigint</i> <b>NOT</b> <b>NULL</b>,
+  salario <i>numeric</i>(12,2) <b>NOT</b> <b>NULL</b>,
+  <b>CONSTRAINT</b> pk_empleado <b>PRIMARY</b> <b>KEY</b> (id),
+  <b>CONSTRAINT</b> ck_empleado_salario <b>CHECK</b> ("salario" &gt;= 0),
+  <b>CONSTRAINT</b> fk_empleado_persona <b>FOREIGN</b> <b>KEY</b> (id) <b>REFERENCES</b> persona (id) <b>ON</b> <b>DELETE</b> <b>CASCADE</b>
+);
+
+<b>CREATE</b> <b>TABLE</b> pedido (
+  id <i>bigint</i> <b>GENERATED</b> <b>BY</b> <b>DEFAULT</b> <b>AS</b> <b>IDENTITY</b> <b>NOT</b> <b>NULL</b>,
+  fecha <i>timestamp</i> <b>NOT</b> <b>NULL</b>,
+  estado <i>varchar</i>(20) <b>NOT</b> <b>NULL</b>,
+  cliente_id <i>bigint</i> <b>NOT</b> <b>NULL</b>,
+  <b>CONSTRAINT</b> pk_pedido <b>PRIMARY</b> <b>KEY</b> (id),
+  <b>CONSTRAINT</b> fk_pedido_cliente <b>FOREIGN</b> <b>KEY</b> (cliente_id) <b>REFERENCES</b> cliente (id)
+);
+
+<b>CREATE</b> <b>TABLE</b> categoria (
+  id <i>bigint</i> <b>GENERATED</b> <b>BY</b> <b>DEFAULT</b> <b>AS</b> <b>IDENTITY</b> <b>NOT</b> <b>NULL</b>,
+  nombre <i>varchar</i>(80) <b>NOT</b> <b>NULL</b>,
+  categoria_padre_id <i>bigint</i>,
+  <b>CONSTRAINT</b> pk_categoria <b>PRIMARY</b> <b>KEY</b> (id),
+  <b>CONSTRAINT</b> uq_categoria_nombre <b>UNIQUE</b> (nombre),
+  <b>CONSTRAINT</b> fk_categoria_categoria <b>FOREIGN</b> <b>KEY</b> (categoria_padre_id) <b>REFERENCES</b> categoria (id)
+);
+
+<b>CREATE</b> <b>TABLE</b> producto (
+  id <i>bigint</i> <b>GENERATED</b> <b>BY</b> <b>DEFAULT</b> <b>AS</b> <b>IDENTITY</b> <b>NOT</b> <b>NULL</b>,
+  nombre <i>varchar</i>(160) <b>NOT</b> <b>NULL</b>,
+  precio <i>numeric</i>(12,2) <b>NOT</b> <b>NULL</b>,
+  categoria_id <i>bigint</i> <b>NOT</b> <b>NULL</b>,
+  <b>CONSTRAINT</b> pk_producto <b>PRIMARY</b> <b>KEY</b> (id),
+  <b>CONSTRAINT</b> ck_producto_precio <b>CHECK</b> ("precio" &gt;= 0),
+  <b>CONSTRAINT</b> fk_producto_categoria <b>FOREIGN</b> <b>KEY</b> (categoria_id) <b>REFERENCES</b> categoria (id)
+);
+
+<b>CREATE</b> <b>TABLE</b> factura (
+  folio <i>varchar</i>(20) <b>NOT</b> <b>NULL</b>,
+  emitida <i>timestamp</i> <b>NOT</b> <b>NULL</b>,
+  pedido_id <i>bigint</i> <b>NOT</b> <b>NULL</b>,
+  <b>CONSTRAINT</b> pk_factura <b>PRIMARY</b> <b>KEY</b> (folio),
+  <b>CONSTRAINT</b> uq_factura_pedido_id <b>UNIQUE</b> (pedido_id),
+  <b>CONSTRAINT</b> fk_factura_pedido <b>FOREIGN</b> <b>KEY</b> (pedido_id) <b>REFERENCES</b> pedido (id)
+);
+
+<b>CREATE</b> <b>TABLE</b> linea_de_pedido (
+  pedido_id <i>bigint</i> <b>NOT</b> <b>NULL</b>,
+  producto_id <i>bigint</i> <b>NOT</b> <b>NULL</b>,
+  cantidad <i>integer</i> <b>NOT</b> <b>NULL</b>,
+  precio_unitario <i>numeric</i>(12,2) <b>NOT</b> <b>NULL</b>,
+  <b>CONSTRAINT</b> pk_linea_de_pedido <b>PRIMARY</b> <b>KEY</b> (pedido_id, producto_id),
+  <b>CONSTRAINT</b> ck_linea_de_pedido_precio_unitario <b>CHECK</b> ("precio_unitario" &gt;= 0),
+  <b>CONSTRAINT</b> fk_linea_de_pedido_pedido <b>FOREIGN</b> <b>KEY</b> (pedido_id) <b>REFERENCES</b> pedido (id) <b>ON</b> <b>DELETE</b> <b>CASCADE</b>,
+  <b>CONSTRAINT</b> fk_linea_de_pedido_producto <b>FOREIGN</b> <b>KEY</b> (producto_id) <b>REFERENCES</b> producto (id) <b>ON</b> <b>DELETE</b> <b>CASCADE</b>
+);
+
+<b>CREATE</b> <b>INDEX</b> ix_pedido_cliente_id <b>ON</b> pedido (cliente_id);
+<b>CREATE</b> <b>INDEX</b> ix_categoria_categoria_padre_id <b>ON</b> categoria (categoria_padre_id);
+<b>CREATE</b> <b>INDEX</b> ix_producto_categoria_id <b>ON</b> producto (categoria_id);
+<b>CREATE</b> <b>INDEX</b> ix_linea_de_pedido_producto_id <b>ON</b> linea_de_pedido (producto_id);</pre>
+          </div>
+<div class="" role="tabpanel" id="p-motor-my" aria-labelledby="t-motor-my" hidden>
+            <pre class="code" tabindex="0" aria-label="MySQL y MariaDB"><s>-- Tienda MySQL/MariaDB: esquema para MySQL/MariaDB</s>
+<s>-- Generado por Katy Designer</s>
+
+<b>CREATE</b> <b>TABLE</b> persona (
+  id <i>bigint</i> <b>NOT</b> <b>NULL</b> <b>AUTO_INCREMENT</b>,
+  nombre <i>varchar</i>(120) <b>NOT</b> <b>NULL</b>,
+  correo <i>varchar</i>(254) <b>NOT</b> <b>NULL</b>,
+  <b>CONSTRAINT</b> pk_persona <b>PRIMARY</b> <b>KEY</b> (id),
+  <b>CONSTRAINT</b> uq_persona_correo <b>UNIQUE</b> (correo),
+  <b>CONSTRAINT</b> ck_persona_correo <b>CHECK</b> (`correo` <b>LIKE</b> '%_@_%')
+);
+
+<b>CREATE</b> <b>TABLE</b> cliente (
+  id <i>bigint</i> <b>NOT</b> <b>NULL</b>,
+  fecha_alta <i>date</i> <b>NOT</b> <b>NULL</b>,
+  <b>CONSTRAINT</b> pk_cliente <b>PRIMARY</b> <b>KEY</b> (id),
+  <b>CONSTRAINT</b> fk_cliente_persona <b>FOREIGN</b> <b>KEY</b> (id) <b>REFERENCES</b> persona (id) <b>ON</b> <b>DELETE</b> <b>CASCADE</b>
+);
+
+<b>CREATE</b> <b>TABLE</b> empleado (
+  id <i>bigint</i> <b>NOT</b> <b>NULL</b>,
+  salario <i>decimal</i>(12,2) <b>NOT</b> <b>NULL</b>,
+  <b>CONSTRAINT</b> pk_empleado <b>PRIMARY</b> <b>KEY</b> (id),
+  <b>CONSTRAINT</b> ck_empleado_salario <b>CHECK</b> (`salario` &gt;= 0),
+  <b>CONSTRAINT</b> fk_empleado_persona <b>FOREIGN</b> <b>KEY</b> (id) <b>REFERENCES</b> persona (id) <b>ON</b> <b>DELETE</b> <b>CASCADE</b>
+);
+
+<b>CREATE</b> <b>TABLE</b> pedido (
+  id <i>bigint</i> <b>NOT</b> <b>NULL</b> <b>AUTO_INCREMENT</b>,
+  fecha <i>datetime</i> <b>NOT</b> <b>NULL</b>,
+  estado <i>varchar</i>(20) <b>NOT</b> <b>NULL</b>,
+  cliente_id <i>bigint</i> <b>NOT</b> <b>NULL</b>,
+  <b>CONSTRAINT</b> pk_pedido <b>PRIMARY</b> <b>KEY</b> (id),
+  <b>CONSTRAINT</b> fk_pedido_cliente <b>FOREIGN</b> <b>KEY</b> (cliente_id) <b>REFERENCES</b> cliente (id)
+);
+
+<b>CREATE</b> <b>TABLE</b> categoria (
+  id <i>bigint</i> <b>NOT</b> <b>NULL</b> <b>AUTO_INCREMENT</b>,
+  nombre <i>varchar</i>(80) <b>NOT</b> <b>NULL</b>,
+  categoria_padre_id <i>bigint</i>,
+  <b>CONSTRAINT</b> pk_categoria <b>PRIMARY</b> <b>KEY</b> (id),
+  <b>CONSTRAINT</b> uq_categoria_nombre <b>UNIQUE</b> (nombre),
+  <b>CONSTRAINT</b> fk_categoria_categoria <b>FOREIGN</b> <b>KEY</b> (categoria_padre_id) <b>REFERENCES</b> categoria (id)
+);
+
+<b>CREATE</b> <b>TABLE</b> producto (
+  id <i>bigint</i> <b>NOT</b> <b>NULL</b> <b>AUTO_INCREMENT</b>,
+  nombre <i>varchar</i>(160) <b>NOT</b> <b>NULL</b>,
+  precio <i>decimal</i>(12,2) <b>NOT</b> <b>NULL</b>,
+  categoria_id <i>bigint</i> <b>NOT</b> <b>NULL</b>,
+  <b>CONSTRAINT</b> pk_producto <b>PRIMARY</b> <b>KEY</b> (id),
+  <b>CONSTRAINT</b> ck_producto_precio <b>CHECK</b> (`precio` &gt;= 0),
+  <b>CONSTRAINT</b> fk_producto_categoria <b>FOREIGN</b> <b>KEY</b> (categoria_id) <b>REFERENCES</b> categoria (id)
+);
+
+<b>CREATE</b> <b>TABLE</b> factura (
+  folio <i>varchar</i>(20) <b>NOT</b> <b>NULL</b>,
+  emitida <i>datetime</i> <b>NOT</b> <b>NULL</b>,
+  pedido_id <i>bigint</i> <b>NOT</b> <b>NULL</b>,
+  <b>CONSTRAINT</b> pk_factura <b>PRIMARY</b> <b>KEY</b> (folio),
+  <b>CONSTRAINT</b> uq_factura_pedido_id <b>UNIQUE</b> (pedido_id),
+  <b>CONSTRAINT</b> fk_factura_pedido <b>FOREIGN</b> <b>KEY</b> (pedido_id) <b>REFERENCES</b> pedido (id)
+);
+
+<b>CREATE</b> <b>TABLE</b> linea_de_pedido (
+  pedido_id <i>bigint</i> <b>NOT</b> <b>NULL</b>,
+  producto_id <i>bigint</i> <b>NOT</b> <b>NULL</b>,
+  cantidad <i>int</i> <b>NOT</b> <b>NULL</b>,
+  precio_unitario <i>decimal</i>(12,2) <b>NOT</b> <b>NULL</b>,
+  <b>CONSTRAINT</b> pk_linea_de_pedido <b>PRIMARY</b> <b>KEY</b> (pedido_id, producto_id),
+  <b>CONSTRAINT</b> ck_linea_de_pedido_precio_unitario <b>CHECK</b> (`precio_unitario` &gt;= 0),
+  <b>CONSTRAINT</b> fk_linea_de_pedido_pedido <b>FOREIGN</b> <b>KEY</b> (pedido_id) <b>REFERENCES</b> pedido (id) <b>ON</b> <b>DELETE</b> <b>CASCADE</b>,
+  <b>CONSTRAINT</b> fk_linea_de_pedido_producto <b>FOREIGN</b> <b>KEY</b> (producto_id) <b>REFERENCES</b> producto (id) <b>ON</b> <b>DELETE</b> <b>CASCADE</b>
+);
+
+<b>CREATE</b> <b>INDEX</b> ix_pedido_cliente_id <b>ON</b> pedido (cliente_id);
+<b>CREATE</b> <b>INDEX</b> ix_categoria_categoria_padre_id <b>ON</b> categoria (categoria_padre_id);
+<b>CREATE</b> <b>INDEX</b> ix_producto_categoria_id <b>ON</b> producto (categoria_id);
+<b>CREATE</b> <b>INDEX</b> ix_linea_de_pedido_producto_id <b>ON</b> linea_de_pedido (producto_id);</pre>
+          </div>
+<div class="" role="tabpanel" id="p-motor-sl" aria-labelledby="t-motor-sl" hidden>
+            <pre class="code" tabindex="0" aria-label="SQLite"><s>-- Tienda SQLite: esquema para SQLite</s>
+<s>-- Generado por Katy Designer</s>
+
+<b>PRAGMA</b> foreign_keys = <b>ON</b>;
+
+<b>CREATE</b> <b>TABLE</b> persona (
+  id <i>INTEGER</i> <b>CONSTRAINT</b> pk_persona <b>PRIMARY</b> <b>KEY</b> <b>AUTOINCREMENT</b>,
+  nombre <i>VARCHAR</i>(120) <b>NOT</b> <b>NULL</b>,
+  correo <i>VARCHAR</i>(254) <b>NOT</b> <b>NULL</b>,
+  <b>CONSTRAINT</b> uq_persona_correo <b>UNIQUE</b> (correo),
+  <b>CONSTRAINT</b> ck_persona_correo <b>CHECK</b> ("correo" <b>LIKE</b> '%_@_%')
+);
+
+<b>CREATE</b> <b>TABLE</b> cliente (
+  id <i>INTEGER</i> <b>NOT</b> <b>NULL</b>,
+  fecha_alta <i>DATE</i> <b>NOT</b> <b>NULL</b>,
+  <b>CONSTRAINT</b> pk_cliente <b>PRIMARY</b> <b>KEY</b> (id),
+  <b>CONSTRAINT</b> fk_cliente_persona <b>FOREIGN</b> <b>KEY</b> (id) <b>REFERENCES</b> persona (id) <b>ON</b> <b>DELETE</b> <b>CASCADE</b>
+);
+
+<b>CREATE</b> <b>TABLE</b> empleado (
+  id <i>INTEGER</i> <b>NOT</b> <b>NULL</b>,
+  salario <i>NUMERIC</i>(12,2) <b>NOT</b> <b>NULL</b>,
+  <b>CONSTRAINT</b> pk_empleado <b>PRIMARY</b> <b>KEY</b> (id),
+  <b>CONSTRAINT</b> ck_empleado_salario <b>CHECK</b> ("salario" &gt;= 0),
+  <b>CONSTRAINT</b> fk_empleado_persona <b>FOREIGN</b> <b>KEY</b> (id) <b>REFERENCES</b> persona (id) <b>ON</b> <b>DELETE</b> <b>CASCADE</b>
+);
+
+<b>CREATE</b> <b>TABLE</b> pedido (
+  id <i>INTEGER</i> <b>CONSTRAINT</b> pk_pedido <b>PRIMARY</b> <b>KEY</b> <b>AUTOINCREMENT</b>,
+  fecha <i>DATETIME</i> <b>NOT</b> <b>NULL</b>,
+  estado <i>VARCHAR</i>(20) <b>NOT</b> <b>NULL</b>,
+  cliente_id <i>INTEGER</i> <b>NOT</b> <b>NULL</b>,
+  <b>CONSTRAINT</b> fk_pedido_cliente <b>FOREIGN</b> <b>KEY</b> (cliente_id) <b>REFERENCES</b> cliente (id)
+);
+
+<b>CREATE</b> <b>TABLE</b> categoria (
+  id <i>INTEGER</i> <b>CONSTRAINT</b> pk_categoria <b>PRIMARY</b> <b>KEY</b> <b>AUTOINCREMENT</b>,
+  nombre <i>VARCHAR</i>(80) <b>NOT</b> <b>NULL</b>,
+  categoria_padre_id <i>INTEGER</i>,
+  <b>CONSTRAINT</b> uq_categoria_nombre <b>UNIQUE</b> (nombre),
+  <b>CONSTRAINT</b> fk_categoria_categoria <b>FOREIGN</b> <b>KEY</b> (categoria_padre_id) <b>REFERENCES</b> categoria (id)
+);
+
+<b>CREATE</b> <b>TABLE</b> producto (
+  id <i>INTEGER</i> <b>CONSTRAINT</b> pk_producto <b>PRIMARY</b> <b>KEY</b> <b>AUTOINCREMENT</b>,
+  nombre <i>VARCHAR</i>(160) <b>NOT</b> <b>NULL</b>,
+  precio <i>NUMERIC</i>(12,2) <b>NOT</b> <b>NULL</b>,
+  categoria_id <i>INTEGER</i> <b>NOT</b> <b>NULL</b>,
+  <b>CONSTRAINT</b> ck_producto_precio <b>CHECK</b> ("precio" &gt;= 0),
+  <b>CONSTRAINT</b> fk_producto_categoria <b>FOREIGN</b> <b>KEY</b> (categoria_id) <b>REFERENCES</b> categoria (id)
+);
+
+<b>CREATE</b> <b>TABLE</b> factura (
+  folio <i>VARCHAR</i>(20) <b>NOT</b> <b>NULL</b>,
+  emitida <i>DATETIME</i> <b>NOT</b> <b>NULL</b>,
+  pedido_id <i>INTEGER</i> <b>NOT</b> <b>NULL</b>,
+  <b>CONSTRAINT</b> pk_factura <b>PRIMARY</b> <b>KEY</b> (folio),
+  <b>CONSTRAINT</b> uq_factura_pedido_id <b>UNIQUE</b> (pedido_id),
+  <b>CONSTRAINT</b> fk_factura_pedido <b>FOREIGN</b> <b>KEY</b> (pedido_id) <b>REFERENCES</b> pedido (id)
+);
+
+<b>CREATE</b> <b>TABLE</b> linea_de_pedido (
+  pedido_id <i>INTEGER</i> <b>NOT</b> <b>NULL</b>,
+  producto_id <i>INTEGER</i> <b>NOT</b> <b>NULL</b>,
+  cantidad <i>INTEGER</i> <b>NOT</b> <b>NULL</b>,
+  precio_unitario <i>NUMERIC</i>(12,2) <b>NOT</b> <b>NULL</b>,
+  <b>CONSTRAINT</b> pk_linea_de_pedido <b>PRIMARY</b> <b>KEY</b> (pedido_id, producto_id),
+  <b>CONSTRAINT</b> ck_linea_de_pedido_precio_unitario <b>CHECK</b> ("precio_unitario" &gt;= 0),
+  <b>CONSTRAINT</b> fk_linea_de_pedido_pedido <b>FOREIGN</b> <b>KEY</b> (pedido_id) <b>REFERENCES</b> pedido (id) <b>ON</b> <b>DELETE</b> <b>CASCADE</b>,
+  <b>CONSTRAINT</b> fk_linea_de_pedido_producto <b>FOREIGN</b> <b>KEY</b> (producto_id) <b>REFERENCES</b> producto (id) <b>ON</b> <b>DELETE</b> <b>CASCADE</b>
+);
+
+<b>CREATE</b> <b>INDEX</b> ix_pedido_cliente_id <b>ON</b> pedido (cliente_id);
+<b>CREATE</b> <b>INDEX</b> ix_categoria_categoria_padre_id <b>ON</b> categoria (categoria_padre_id);
+<b>CREATE</b> <b>INDEX</b> ix_producto_categoria_id <b>ON</b> producto (categoria_id);
+<b>CREATE</b> <b>INDEX</b> ix_linea_de_pedido_producto_id <b>ON</b> linea_de_pedido (producto_id);</pre>
+          </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="uml">
+      <div class="wrap">
+        <div class="head">
+          <h2>Siete diagramas UML</h2>
+          <p class="lead">Cada uno con sus propios elementos y enlaces. Katy avisa cuando algo no se puede unir.</p>
+        </div>
+        <div class="uml">
+          <div class="kinds" role="tablist" aria-label="Diagramas UML">
+            <button role="tab" id="t-uml-clases" aria-controls="p-uml-clases" aria-selected="true">Clases<small>Atributos, operaciones, herencia y composición</small></button>
+            <button role="tab" id="t-uml-casos-de-uso" aria-controls="p-uml-casos-de-uso" aria-selected="false" tabindex="-1">Casos de uso<small>Qué puede hacer cada actor en el sistema</small></button>
+            <button role="tab" id="t-uml-actividades" aria-controls="p-uml-actividades" aria-selected="false" tabindex="-1">Actividades<small>Pasos, decisiones y calles por responsable</small></button>
+            <button role="tab" id="t-uml-secuencia" aria-controls="p-uml-secuencia" aria-selected="false" tabindex="-1">Secuencia<small>Mensajes entre objetos, en orden</small></button>
+            <button role="tab" id="t-uml-estados" aria-controls="p-uml-estados" aria-selected="false" tabindex="-1">Máquinas de estados<small>Por qué estados pasa un pedido</small></button>
+            <button role="tab" id="t-uml-componentes" aria-controls="p-uml-componentes" aria-selected="false" tabindex="-1">Componentes<small>Partes del sistema e interfaces entre ellas</small></button>
+            <button role="tab" id="t-uml-despliegue" aria-controls="p-uml-despliegue" aria-selected="false" tabindex="-1">Despliegue<small>Dónde se ejecuta cada parte</small></button>
+          </div>
+          <div>
+          <div class="" role="tabpanel" id="p-uml-clases" aria-labelledby="t-uml-clases">
+            <div class="canvas " tabindex="0" role="group" aria-label="Diagrama UML de clases de una tienda">
+              <picture style="display:contents">
+                <source media="(prefers-color-scheme: dark)" srcset="assets/diagramas/clases-oscuro.svg">
+                <img src="assets/diagramas/clases-claro.svg" width="600" height="988" loading="lazy" alt="Diagrama UML de clases de una tienda">
+              </picture>
+            </div>
+          </div>
+<div class="" role="tabpanel" id="p-uml-casos-de-uso" aria-labelledby="t-uml-casos-de-uso" hidden>
+            <div class="canvas pan" tabindex="0" role="group" aria-label="Diagrama UML de casos de uso de una tienda">
+              <picture style="display:contents">
+                <source media="(prefers-color-scheme: dark)" srcset="assets/diagramas/casos-de-uso-oscuro.svg">
+                <img src="assets/diagramas/casos-de-uso-claro.svg" width="1424" height="312" loading="lazy" alt="Diagrama UML de casos de uso de una tienda">
+              </picture>
+            </div>
+          </div>
+<div class="" role="tabpanel" id="p-uml-actividades" aria-labelledby="t-uml-actividades" hidden>
+            <div class="canvas " tabindex="0" role="group" aria-label="Diagrama UML de actividades de una tienda">
+              <picture style="display:contents">
+                <source media="(prefers-color-scheme: dark)" srcset="assets/diagramas/actividades-oscuro.svg">
+                <img src="assets/diagramas/actividades-claro.svg" width="748" height="890" loading="lazy" alt="Diagrama UML de actividades de una tienda">
+              </picture>
+            </div>
+          </div>
+<div class="" role="tabpanel" id="p-uml-secuencia" aria-labelledby="t-uml-secuencia" hidden>
+            <div class="canvas " tabindex="0" role="group" aria-label="Diagrama UML de secuencia de una tienda">
+              <picture style="display:contents">
+                <source media="(prefers-color-scheme: dark)" srcset="assets/diagramas/secuencia-oscuro.svg">
+                <img src="assets/diagramas/secuencia-claro.svg" width="845" height="750" loading="lazy" alt="Diagrama UML de secuencia de una tienda">
+              </picture>
+            </div>
+          </div>
+<div class="" role="tabpanel" id="p-uml-estados" aria-labelledby="t-uml-estados" hidden>
+            <div class="canvas " tabindex="0" role="group" aria-label="Diagrama UML de máquinas de estados de una tienda">
+              <picture style="display:contents">
+                <source media="(prefers-color-scheme: dark)" srcset="assets/diagramas/estados-oscuro.svg">
+                <img src="assets/diagramas/estados-claro.svg" width="492" height="790" loading="lazy" alt="Diagrama UML de máquinas de estados de una tienda">
+              </picture>
+            </div>
+          </div>
+<div class="" role="tabpanel" id="p-uml-componentes" aria-labelledby="t-uml-componentes" hidden>
+            <div class="canvas pan" tabindex="0" role="group" aria-label="Diagrama UML de componentes de una tienda">
+              <picture style="display:contents">
+                <source media="(prefers-color-scheme: dark)" srcset="assets/diagramas/componentes-oscuro.svg">
+                <img src="assets/diagramas/componentes-claro.svg" width="980" height="260" loading="lazy" alt="Diagrama UML de componentes de una tienda">
+              </picture>
+            </div>
+          </div>
+<div class="" role="tabpanel" id="p-uml-despliegue" aria-labelledby="t-uml-despliegue" hidden>
+            <div class="canvas pan" tabindex="0" role="group" aria-label="Diagrama UML de despliegue de una tienda">
+              <picture style="display:contents">
+                <source media="(prefers-color-scheme: dark)" srcset="assets/diagramas/despliegue-oscuro.svg">
+                <img src="assets/diagramas/despliegue-claro.svg" width="1208" height="324" loading="lazy" alt="Diagrama UML de despliegue de una tienda">
+              </picture>
+            </div>
+          </div>
+          </div>
+        </div>
+        <div class="split to-code">
+          <div class="text">
+            <h3>El diagrama de clases se convierte en código</h3>
+            <p>Crea las clases en Java, Python o C#, con sus atributos, herencia y asociaciones. El cuerpo de cada método queda para que lo escribas tú.</p>
+            <p>Esta es la clase <strong>Pedido</strong> del diagrama de arriba, tal como la entrega la aplicación.</p>
+          </div>
+          <div class="window">
+            <div class="dialects" role="tablist" aria-label="Lenguaje">
+            <button role="tab" id="t-lenguaje-java" aria-controls="p-lenguaje-java" aria-selected="true">Java</button>
+            <button role="tab" id="t-lenguaje-python" aria-controls="p-lenguaje-python" aria-selected="false" tabindex="-1">Python</button>
+            <button role="tab" id="t-lenguaje-csharp" aria-controls="p-lenguaje-csharp" aria-selected="false" tabindex="-1">C#</button>
+          </div>
+<div class="" role="tabpanel" id="p-lenguaje-java" aria-labelledby="t-lenguaje-java">
+            <pre class="code" tabindex="0" aria-label="Java"><b>package</b> mx.katy.tienda;
+
+<b>import</b> java.math.<i>BigDecimal</i>;
+<b>import</b> java.time.<i>LocalDateTime</i>;
+<b>import</b> java.util.<i>ArrayList</i>;
+<b>import</b> java.util.<i>List</i>;
+<b>import</b> java.util.<i>UUID</i>;
+
+<b>public</b> <b>class</b> Pedido <b>implements</b> <i>Pagable</i> {
+    <b>private</b> <i>UUID</i> folio;
+    <b>private</b> <i>LocalDateTime</i> fecha;
+    <b>private</b> <i>EstadoPedido</i> estado;
+    <b>private</b> <i>List</i>&lt;<i>Partida</i>&gt; partidas = <b>new</b> <i>ArrayList</i>&lt;&gt;();
+
+    <b>public</b> <i>BigDecimal</i> total() {
+        <s>// TODO: implementar</s>
+        <b>throw</b> <b>new</b> UnsupportedOperationException();
+    }
+
+    <b>public</b> <b>void</b> agregar(<i>Producto</i> producto, <b>int</b> cantidad) {
+        <s>// TODO: implementar</s>
+        <b>throw</b> <b>new</b> UnsupportedOperationException();
+    }
+
+    <s>@Override</s>
+    <b>public</b> <b>boolean</b> pagar(<i>BigDecimal</i> monto) {
+        <s>// TODO: implementar</s>
+        <b>throw</b> <b>new</b> UnsupportedOperationException();
+    }
+}</pre>
+          </div>
+<div class="" role="tabpanel" id="p-lenguaje-python" aria-labelledby="t-lenguaje-python" hidden>
+            <pre class="code" tabindex="0" aria-label="Python"><b>from</b> __future__ <b>import</b> annotations
+
+<b>from</b> <i>datetime</i> <b>import</b> <i>datetime</i>
+<b>from</b> <b>decimal</b> <b>import</b> <i>Decimal</i>
+<b>from</b> mx.katy.tienda.pagable <b>import</b> <i>Pagable</i>
+<b>from</b> typing <b>import</b> TYPE_CHECKING
+<b>from</b> uuid <b>import</b> <i>UUID</i>
+
+<b>if</b> TYPE_CHECKING:
+    <b>from</b> mx.katy.tienda.estado_pedido <b>import</b> <i>EstadoPedido</i>
+    <b>from</b> mx.katy.tienda.partida <b>import</b> <i>Partida</i>
+    <b>from</b> mx.katy.tienda.producto <b>import</b> <i>Producto</i>
+
+
+<b>class</b> Pedido(<i>Pagable</i>):
+    <b>def</b> __init__(<b>self</b>) -&gt; <b>None</b>:
+        <b>super</b>().__init__()
+        <b>self</b>.__folio: <i>UUID</i> | <b>None</b> = <b>None</b>
+        <b>self</b>.__fecha: <i>datetime</i> | <b>None</b> = <b>None</b>
+        <b>self</b>.__estado: <i>EstadoPedido</i> | <b>None</b> = <b>None</b>
+        <b>self</b>.__partidas: list[<i>Partida</i>] = []
+
+    <b>def</b> total(<b>self</b>) -&gt; <i>Decimal</i>:
+        <s># TODO: implementar</s>
+        <b>raise</b> NotImplementedError
+
+    <b>def</b> agregar(<b>self</b>, producto: <i>Producto</i>, cantidad: <b>int</b> = 1) -&gt; <b>None</b>:
+        <s># TODO: implementar</s>
+        <b>raise</b> NotImplementedError
+
+    <b>def</b> pagar(<b>self</b>, monto: <i>Decimal</i>) -&gt; <b>bool</b>:
+        <s># TODO: implementar</s>
+        <b>raise</b> NotImplementedError</pre>
+          </div>
+<div class="" role="tabpanel" id="p-lenguaje-csharp" aria-labelledby="t-lenguaje-csharp" hidden>
+            <pre class="code" tabindex="0" aria-label="C#"><s>#nullable enable</s>
+<b>using</b> System;
+<b>using</b> System.Collections.Generic;
+
+<b>namespace</b> Mx.Katy.Tienda
+{
+    <b>public</b> <b>class</b> Pedido : <i>Pagable</i>
+    {
+        <b>private</b> <i>Guid</i> folio;
+        <b>private</b> <i>DateTime</i> fecha;
+        <b>private</b> <i>EstadoPedido</i> estado;
+        <b>private</b> <i>List</i>&lt;<i>Partida</i>&gt; partidas = <b>new</b> <i>List</i>&lt;<i>Partida</i>&gt;();
+
+        <b>public</b> <b>decimal</b> total()
+        {
+            <s>// TODO: implementar</s>
+            <b>throw</b> <b>new</b> NotImplementedException();
+        }
+
+        <b>public</b> <b>void</b> agregar(<i>Producto</i> producto, <b>int</b> cantidad = 1)
+        {
+            <s>// TODO: implementar</s>
+            <b>throw</b> <b>new</b> NotImplementedException();
+        }
+
+        <b>public</b> <b>bool</b> pagar(<b>decimal</b> monto)
+        {
+            <s>// TODO: implementar</s>
+            <b>throw</b> <b>new</b> NotImplementedException();
+        }
+    }
+}</pre>
+          </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section band database" id="base-de-datos">
+      <div class="wrap">
+        <div class="head">
+          <h2>Compara tu modelo con la base de datos real</h2>
+          <p class="lead">Conecta el modelo físico con su motor. Por cada diferencia decides si va a la base, si viene al modelo o si se queda como está.</p>
+        </div>
+        <div class="split">
+          <div class="window revision" tabindex="0" role="group" aria-label="Revisión de cambios antes de enviarlos">
+            <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="assets/img/revision-oscuro.webp" >
+            <img src="assets/img/revision-claro.webp"  width="1869" height="1248" alt="Revisión de cambios: la columna estado de pedido es obligatoria, la tabla tiene 3 filas y Katy pide un valor antes de enviar" loading="lazy">
+          </picture>
+          </div>
+          <dl class="points">
+            <div><dt>Revisa los datos antes de tocar la base</dt><dd>En este ejemplo, la columna nueva es obligatoria y la tabla ya tiene tres filas. Katy no envía nada hasta saber qué valor recibirán.</dd></div>
+            <div><dt>Muestra el SQL exacto</dt><dd>Lees lo que se va a ejecutar, y puedes copiarlo o guardarlo, antes de confirmar.</dd></div>
+            <div><dt>No guarda tu contraseña</dt><dd>Solo permanece en memoria mientras la aplicación está abierta.</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="head"><h2>Para entregar, compartir y corregir</h2></div>
+        <dl class="more">
+          <div><dt>Exporta el diagrama</dt><dd>PDF y SVG vectoriales, o PNG, WebP y JPEG hasta 600 puntos por pulgada, en claro u oscuro.</dd></div>
+          <div><dt>Encuentra los errores</dt><dd>La validación señala el problema y, con un clic, te lleva al elemento que lo tiene.</dd></div>
+          <div><dt>Un archivo o una carpeta</dt><dd>Guarda todo en un solo archivo para enviarlo, o en una carpeta de texto que puedes versionar con Git.</dd></div>
+          <div><dt>Deshacer sin miedo</dt><dd>Cada cambio en tus diagramas se puede deshacer, y toda eliminación pregunta antes.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section band" id="descargar">
+      <div class="wrap">
+        <div class="head"><h2>Descarga Katy Designer</h2></div>
+        <div class="downloads" data-downloads>
+          <article class="entity" data-platform="windows">
+            <h3>Windows</h3>
+            <dl>
+              <div><dt>Versión</dt><dd data-field="version">Próximamente</dd></div>
+              <div><dt>Equipo</dt><dd data-field="device">Windows de 64 bits</dd></div>
+              <div hidden><dt>Publicada</dt><dd data-field="date"></dd></div>
+              <div hidden><dt>Tamaño</dt><dd data-field="size"></dd></div>
+            </dl>
+            <footer><a class="button" data-download="windows" role="link" aria-disabled="true"><span>Descargar para Windows</span><small>Próximamente</small></a></footer>
+          </article>
+          <article class="entity" data-platform="macos">
+            <h3>Mac</h3>
+            <dl>
+              <div><dt>Versión</dt><dd data-field="version">Próximamente</dd></div>
+              <div><dt>Equipo</dt><dd data-field="device">Mac con Apple Silicon</dd></div>
+              <div><dt>Sistema</dt><dd>macOS 11 o posterior</dd></div>
+              <div hidden><dt>Publicada</dt><dd data-field="date"></dd></div>
+              <div hidden><dt>Tamaño</dt><dd data-field="size"></dd></div>
+            </dl>
+            <footer><a class="button" data-download="macos" role="link" aria-disabled="true"><span>Descargar para Mac</span><small>Próximamente</small></a></footer>
+          </article>
+        </div>
+        <p class="note" id="download-note" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bottom">
+    <div class="wrap">Creado por Carlos Reyes Dueñas</div>
+  </footer>
+</body>
+</html>

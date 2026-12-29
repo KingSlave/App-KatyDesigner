@@ -1,0 +1,16 @@
+/* Colores del tema oscuro. Cuándo se aplica lo decide el atributo «media» de su enlace; ver theme.js. */
+:root {
+  color-scheme: dark;
+  --page: #0a0a0a;
+  --panel: #141414;
+  --bar: #242424;
+  --line: #333333;
+  --grid: #161616;
+  --ink: #fafafa;
+  --soft: #a8a8a8;
+  --link: #7fb2fb;
+  --keyword: #7fb2fb;
+  --type: #c79bfd;
+  --comment: #4ade9f;
+  --shadow: 0 18px 50px -20px rgb(0 0 0 / .8);
+}
